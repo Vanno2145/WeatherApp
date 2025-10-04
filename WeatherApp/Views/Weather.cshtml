@@ -1,0 +1,41 @@
+﻿@page
+@model WeatherModel
+@{
+    ViewData["Title"] = "Погода";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="display-4">Погода</h1>
+    <form method="post" class="mt-4">
+        <div class="input-group mb-3">
+            <input type="text" asp-for="City" class="form-control" placeholder="Введите название города" />
+            <button type="submit" class="btn btn-primary">Показать погоду</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            @Model.ErrorMessage
+        </div>
+    }
+    else if (Model.WeatherData != null)
+    {
+        <div class="card mt-4 p-4">
+            <h2 class="card-title">Погода в @Model.WeatherData.Name</h2>
+            <div class="card-body">
+                <p class="card-text fs-1 fw-bold">@Math.Round(Model.WeatherData.Main.Temp)°C</p>
+                <p class="card-text fs-5">Ощущается как: @Math.Round(Model.WeatherData.Main.Feels_like)°C</p>
+                <p class="card-text fs-5">@Model.WeatherData.Weather[0].Description</p>
+                <p class="card-text">Влажность: @Model.WeatherData.Main.Humidity%</p>
+                <p class="card-text">Скорость ветра: @Model.WeatherData.Wind.Speed м/с</p>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
